@@ -1,0 +1,5 @@
+{
+  "name": "Bhatra's Residency Hotel Booking",
+  "description": "A modern, responsive hotel booking website for Bhatra's Residency. Users can browse rooms, filter by preferences, and initiate bookings via a unique WhatsApp QR code system. Includes a secure admin panel for managing rooms, bookings, and site content.",
+  "requestFramePermissions": []
+}

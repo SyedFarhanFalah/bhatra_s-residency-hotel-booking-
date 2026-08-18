@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bhatra's Residency</title>
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "firebase/": "https://aistudiocdn.com/firebase@^12.5.0/",
+        "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.5"
+      }
+    }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-primary': '#0D3B66',
+              'brand-secondary': '#FAF0CA',
+              'brand-accent': '#F4D35E',
+              'brand-light': '#F9F9F9',
+              'brand-dark': '#041C32',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Lora', 'serif'],
+              anime: ['"Mochiy Pop One"', 'sans-serif'],
+            },
+             animation: {
+              fadeIn: 'fadeIn 1s ease-in-out',
+              slideInUp: 'slideInUp 0.8s ease-out',
+              scroll: 'scroll 44s linear infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: 0 },
+                '100%': { opacity: 1 },
+              },
+              slideInUp: {
+                '0%': { opacity: 0, transform: 'translateY(20px)' },
+                '100%': { opacity: 1, transform: 'translateY(0)' },
+              },
+              scroll: {
+                '0%': { transform: 'translateX(0)' },
+                '100%': { transform: 'translateX(-50%)' },
+              },
+            },
+          }
+        }
+      }
+    </script>
+    <style>
+      html {
+        font-size: 80%; /* Zoom out effect for the whole site */
+      }
+      .area {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+
+      .circles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+      }
+
+      .circles li {
+        position: absolute;
+        display: block;
+        list-style: none;
+        background: rgba(244, 211, 94, 0.15); /* Transparent brand-accent */
+        bottom: -150px;
+        border-radius: 50%;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .circles li {
+          animation: animateUp 25s linear infinite;
+        }
+        @keyframes animateUp {
+          0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+          100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+      }
+
+      .circles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+      .circles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+      .circles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+      .circles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+      .circles li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+      .circles li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+      .circles li:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+      .circles li:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+      .circles li:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+      .circles li:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Lora:ital,wght@0,400;0,700;1,400&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
